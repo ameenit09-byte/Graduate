@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graduation Day 🎓</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============ 1) COLORS & FONTS — edit here ============ */
+:root{
+  --navy:#0a1330;
+  --navy-2:#122255;
+  --blue:#2f4fd8;
+  --gold:#e9c46a;
+  --gold-2:#f6e3a1;
+  --cream:#fff8e7;
+  --glass:rgba(255,255,255,.08);
+  --glass-b:rgba(255,255,255,.18);
+  --font-display:'Playfair Display',serif;
+  --font-body:'Poppins',sans-serif;
+}
+html[lang="ku"]{
+  --font-display:'Vazirmatn',sans-serif;
+  --font-body:'Vazirmatn',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);color:var(--cream);
+  background:radial-gradient(1200px 800px at 20% -10%,var(--navy-2),transparent 60%),
+             radial-gradient(900px 700px at 100% 30%,#1a2f8f55,transparent 60%),
+             var(--navy);
+  background-attachment:fixed;
+  min-height:100vh;overflow-x:hidden;line-height:1.7;
+}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.25}
+.gold{background:linear-gradient(90deg,var(--gold),var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ Floating background ============ */
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bg span{position:absolute;bottom:-40px;opacity:0;animation:floatUp linear infinite;user-select:none}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:0}
+  10%{opacity:.8}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* ============ Language switch ============ */
+#langBtn{
+  position:fixed;top:14px;inset-inline-end:14px;z-index:50;
+  background:var(--glass);border:1px solid var(--glass-b);color:var(--cream);
+  padding:8px 16px;border-radius:999px;cursor:pointer;font:500 .85rem var(--font-body);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:.3s;
+}
+#langBtn:hover{background:var(--gold);color:var(--navy)}
+
+/* ============ Welcome screen ============ */
+#welcome{
+  position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;
+  background:radial-gradient(800px 600px at 50% 30%,var(--navy-2),var(--navy));
+  transition:opacity .9s ease,visibility .9s;
+}
+#welcome.hide{opacity:0;visibility:hidden}
+.cap{font-size:4.5rem;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 10px 25px #e9c46a66)}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-6deg)}}
+#welcome small{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:.75rem;margin-top:10px}
+html[lang="ku"] #welcome small{letter-spacing:0}
+#welcome h1{font-size:clamp(2.4rem,9vw,4.6rem);margin:10px 0 6px}
+#welcome p{opacity:.8;max-width:420px;margin-bottom:34px}
+.btn{
+  border:none;cursor:pointer;font:500 1rem var(--font-body);color:var(--navy);
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  padding:15px 38px;border-radius:999px;box-shadow:0 10px 30px #e9c46a44;transition:.3s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 40px #e9c46a66}
+.btn.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #e9c46a88}70%{box-shadow:0 0 0 22px #e9c46a00}100%{box-shadow:0 0 0 0 #e9c46a00}}
+
+/* ============ Layout ============ */
+main{position:relative;z-index:1;opacity:0;transition:opacity 1s .3s}
+main.show{opacity:1}
+section{max-width:1000px;margin:0 auto;padding:90px 22px}
+.title{text-align:center;font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:12px}
+.sub{text-align:center;opacity:.7;margin-bottom:44px}
+.glass{
+  background:var(--glass);border:1px solid var(--glass-b);border-radius:24px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+#hero .tag{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.8rem}
+html[lang="ku"] #hero .tag{letter-spacing:0}
+#hero h1{font-size:clamp(2.6rem,11vw,6rem);margin:14px 0}
+#hero p{max-width:520px;opacity:.85}
+.scroll{margin-top:50px;font-size:1.6rem;animation:bob 2s infinite;color:var(--gold)}
+
+/* Message */
+.msg{padding:40px 30px;text-align:center;font-size:1.1rem;max-width:720px;margin:0 auto}
+.msg .q{font-size:3rem;color:var(--gold);line-height:.5}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{padding:30px 22px;text-align:center;transition:.4s}
+.card:hover{transform:translateY(-8px);border-color:var(--gold)}
+.card .ic{font-size:2.4rem;display:inline-block;animation:bob 4s ease-in-out infinite}
+.card:nth-child(2n) .ic{animation-delay:.6s}.card:nth-child(3n) .ic{animation-delay:1.2s}
+.card h3{margin:10px 0 6px;font-size:1.2rem;color:var(--gold-2)}
+.card p{font-size:.92rem;opacity:.8}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ph{aspect-ratio:1;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;
+  background:linear-gradient(135deg,var(--navy-2),var(--blue));display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--glass-b);transition:.4s}
+.ph:hover{transform:scale(1.04);border-color:var(--gold)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph .fb{position:absolute;font-size:2rem;opacity:.5}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}}
+#lb{position:fixed;inset:0;z-index:70;background:rgba(5,9,25,.94);display:none;align-items:center;justify-content:center}
+#lb.open{display:flex}
+#lb img{max-width:92vw;max-height:82vh;border-radius:16px;box-shadow:0 20px 60px #000}
+#lb button{position:absolute;background:var(--glass);border:1px solid var(--glass-b);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+#lbX{top:18px;right:18px}#lbP{left:14px;top:50%}#lbN{right:14px;top:50%}
+#lbMsg{color:var(--cream);opacity:.7;text-align:center}
+
+/* Surprise */
+.surprise{text-align:center;padding:54px 24px}
+#secret{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s,opacity 1s,margin 1s;font-size:1.15rem}
+#secret.open{max-height:500px;opacity:1;margin-top:30px}
+#secret b{display:block;font:700 1.6rem var(--font-display);color:var(--gold);margin-bottom:8px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+/* Closing */
+.closing{text-align:center}
+.closing h2{font-size:clamp(1.8rem,6vw,2.8rem);margin-bottom:14px}
+.closing .sig{margin-top:22px;font:700 1.6rem var(--font-display)}
+
+/* Footer */
+footer{position:relative;z-index:1;text-align:center;padding:34px 20px 110px;border-top:1px solid var(--glass-b);font-size:.82rem;opacity:.75}
+footer b{color:var(--gold)}
+footer .cta{display:block;font-size:.95rem;opacity:.95;margin-bottom:14px}
+footer .ig{display:inline-block;direction:ltr;margin-bottom:18px;padding:11px 26px;border-radius:999px;text-decoration:none;font-weight:500;
+  color:var(--navy);background:linear-gradient(135deg,var(--gold),var(--gold-2));box-shadow:0 10px 30px #e9c46a44;transition:.3s}
+footer .ig:hover{transform:translateY(-3px) scale(1.04)}
+footer .prot{display:block;font-size:.78rem;opacity:.7}
+
+/* ============ Music player ============ */
+#music{
+  position:fixed;bottom:20px;inset-inline-start:20px;z-index:55;width:58px;height:58px;border-radius:50%;
+  border:1px solid var(--glass-b);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  cursor:pointer;display:none;align-items:center;justify-content:center;gap:3px;box-shadow:0 10px 30px #0008;
+}
+#music.show{display:flex}
+#music i{display:block;width:4px;height:8px;background:var(--gold);border-radius:3px}
+#music.playing i{animation:eq 1s ease-in-out infinite}
+#music.playing i:nth-child(2){animation-delay:.2s}#music.playing i:nth-child(3){animation-delay:.4s}#music.playing i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{height:8px}50%{height:26px}}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  #bg{display:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="bg"></div>
+<button id="langBtn">کوردی</button>
+
+<!-- ============ Welcome ============ -->
+<div id="welcome">
+  <div class="cap">🎓</div>
+  <small data-i="w_small"></small>
+  <h1 class="gold" data-name></h1>
+  <p data-i="w_text"></p>
+  <button class="btn pulse" id="openBtn" data-i="w_btn"></button>
+</div>
+
+<main id="main">
+  <!-- Hero -->
+  <section id="hero">
+    <div class="tag" data-i="h_tag"></div>
+    <h1><span class="gold" data-i="h_title"></span></h1>
+    <p data-i="h_text"></p>
+    <div class="scroll">⌄</div>
+  </section>
+
+  <!-- Message -->
+  <section>
+    <div class="glass msg reveal">
+      <div class="q">“</div>
+      <p data-i="m_text"></p>
+      <div class="q">”</div>
+    </div>
+  </section>
+
+  <!-- Why you're special -->
+  <section>
+    <h2 class="title gold reveal" data-i="c_title"></h2>
+    <p class="sub reveal" data-i="c_sub"></p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <!-- Gallery -->
+  <section>
+    <h2 class="title gold reveal" data-i="g_title"></h2>
+    <p class="sub reveal" data-i="g_sub"></p>
+    <div class="gallery reveal" id="gallery"></div>
+  </section>
+
+  <!-- Surprise -->
+  <section>
+    <div class="glass surprise reveal">
+      <h2 class="title gold" data-i="s_title"></h2>
+      <button class="btn" id="surpriseBtn" data-i="s_btn"></button>
+      <div id="secret"><b data-i="s_head"></b><span data-i="s_text"></span></div>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing reveal">
+    <h2 class="gold" data-i="x_title"></h2>
+    <p data-i="x_text"></p>
+    <div class="sig" data-i="x_sig"></div>
+  </section>
+</main>
+
+<!-- Footer credit -->
+<footer>
+  <p data-i="f_text"></p>
+</footer>
+
+<!-- Lightbox -->
+<div id="lb">
+  <button id="lbX">✕</button><button id="lbP">‹</button><button id="lbN">›</button>
+  <img id="lbImg" alt="">
+</div>
+
+<canvas id="confetti"></canvas>
+
+<!-- Music: put music.mp3 next to this file -->
+<audio id="audio" src="music.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="music"><i></i><i></i><i></i><i></i></button>
+
+<script>
+/* ============ 2) EDIT YOUR TEXTS HERE ============ */
+const NAME   = { en:"Her Name", ku:"ناڤێ وێ" };   // <- friend's name
+const FROM   = { en:"Your Name", ku:"ناڤێ تە" };   // <- your name
+const PHOTOS = 6;                                  // photo1.jpg ... photo6.jpg
+
+const T = {
+  en:{
+    w_small:"A gift for you", w_text:"Something small, from the heart, for a big day.", w_btn:"Open your gift 🎁",
+    h_tag:"Graduation Day", h_title:"You Did It!", h_text:"Years of hard work, late nights and big dreams — all leading to this moment.",
+    m_text:"I am so proud of you. Every sleepless night and every challenge you faced turned into this victory today. You earned every bit of it, and this is only the beginning of something even greater.",
+    c_title:"Why You're Special", c_sub:"Just a few of the reasons",
+    cards:[["📚","Hard Worker","You never gave up, even when it was tough."],["✨","Bright Soul","You light up every room you walk into."],["💪","Strong","You face every challenge with courage."],["🤝","True Friend","Always there, in the good times and the hard ones."],["🚀","Big Dreamer","Your future is as bright as your smile."]],
+    g_title:"Our Memories", g_sub:"Tap a photo to see it bigger",
+    s_title:"A Little Surprise", s_btn:"Tap for your surprise 🎉",
+    s_head:"Congratulations, Graduate! 🎓", s_text:"Remember: the world is lucky to have you. Go out there and shine — I will be cheering for you every step of the way.",
+    x_title:"Congratulations!", x_text:"Wishing you success, happiness and endless beautiful moments.", x_sig:"With love, "+FROM.en,
+    f_text:"<span class='cta'>Want a design like this for your special day?<br>Invitations, cards &amp; websites for every occasion — message us on Instagram</span><a class='ig' href='https://instagram.com/zakhuy.store' target='_blank' rel='noopener'>📸 @zakhuy.store</a><span class='prot'>This design &amp; website is protected for <b>zakhuy.store</b> · All rights reserved</span>"
+  },
+  ku:{
+    w_small:"دیاریەک بۆ تە", w_text:"تشتەکێ بچووک، ژ دلێ من، بۆ ڕۆژەکا مەزن.", w_btn:"دیاریا خۆ ڤەکە 🎁",
+    h_tag:"ڕۆژا دەرچوونێ", h_title:"تە کر!", h_text:"چەندین ساڵ ڕەنج و هەوڵ و شەڤێن بێ خەو و خەونێن مەزن — هەمی گەهشتنە ڤێ دەمێ.",
+    m_text:"ئەز گەلەک ب تە شانازی دکەم. هەر شەڤەکا بێ خەو و هەر ئاستەنگەکا تە ڕووبەڕووبووی، ئەڤرو بوو سەرکەفتن. تە ئەڤە ب هەمی مافی خۆ بدەستڤە ئینا، و ئەڤە تنێ دەستپێکە.",
+    c_title:"بۆچی تو تایبەتی", c_sub:"تنێ چەند ئەگەر ژ وان",
+    cards:[["📚","ڕەنجدەر","تە چ جارا دەست ژێ بەرنەدا، ب ڕاستی ژی ئەگەر گران بوو."],["✨","ڕووحەکا ڕووناک","تو دبیتە ڕووناهی بۆ هەر جهەکێ تو تێدا بی."],["💪","بەهێز","تو ب جورئەت ڕووبەڕووی هەر ئاستەنگەکێ دبی."],["🤝","هەڤالەکا ڕاست","هەردەم ل تە، د دەمێن خۆش و گراندا."],["🚀","خەونبینەکا مەزن","ئاینداێ تە وەک بزەیا تە ڕووناکە."]],
+    g_title:"بیرهاتنێن مە", g_sub:"کلیکێ ل وێنەیەکێ بکە دا مەزنتر ببینی",
+    s_title:"سەرسوڕهێنانەکا بچووک", s_btn:"کلیک بکە بۆ سەرسوڕهێنانێ 🎉",
+    s_head:"پیرۆز بیت، دەرچووی! 🎓", s_text:"بیرا تە بیت: جیهان ب هەبوونا تە بەختەوەرە. بچە و بدرەوشە — ئەز دێ د هەر هەنگاڤەکێ دا پشتگیریا تە کەم.",
+    x_title:"پیرۆز بیت!", x_text:"سەرکەفتن و خۆشی و دەمێن جوان یێن بێ دوماهی بۆ تە دخازم.", x_sig:"ب خۆشەویستی، "+FROM.ku,
+    f_text:"<span class='cta'>دڤێت دیزاینەکا وەک ئەڤێ بۆ ڕۆژا تە یا تایبەت؟<br>بانگهێشتن و کارت و مالپەر بۆ هەر بۆنەیەکێ — ل ئینستاگرامێ پەیوەندیێ ب مە بکە</span><a class='ig' href='https://instagram.com/zakhuy.store' target='_blank' rel='noopener'>📸 @zakhuy.store</a><span class='prot'>ئەڤ دیزاین و مالپەرە هاتیە پاراستن بۆ <b>zakhuy.store</b> · هەمی مافان پارێزراینە</span>"
+  }
+};
+
+/* ============ 3) CODE ============ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang='en';
+try{ lang=localStorage.getItem('lang')||'en' }catch(e){}
+
+function setLang(l){
+  lang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir = l==='ku' ? 'rtl':'ltr';
+  $('#langBtn').textContent = l==='ku' ? 'English' : 'کوردی';
+  $$('[data-i]').forEach(el=>{ el.innerHTML=T[l][el.dataset.i] });
+  $$('[data-name]').forEach(el=>el.textContent=NAME[l]);
+  // cards
+  $('#cards').innerHTML = T[l].cards.map(c=>
+    `<div class="card glass reveal in"><div class="ic">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
+  try{ localStorage.setItem('lang',l) }catch(e){}
+  observe();
+}
+$('#langBtn').onclick=()=>setLang(lang==='en'?'ku':'en');
+
+/* Floating background */
+(function(){
+  const bg=$('#bg'), items=['✨','🎓','⭐','💛','✦','📜'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.textContent=items[i%items.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(12+Math.random()*20)+'px';
+    s.style.animationDuration=(10+Math.random()*14)+'s';
+    s.style.animationDelay=(-Math.random()*20)+'s';
+    bg.appendChild(s);
+  }
+})();
+
+/* Scroll reveal */
+let io;
+function observe(){
+  if(io) io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)} }),{threshold:.15});
+  $$('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+
+/* Gallery + lightbox */
+const gal=$('#gallery'); let cur=0;
+for(let i=1;i<=PHOTOS;i++){
+  const d=document.createElement('div'); d.className='ph';
+  d.innerHTML=`<span class="fb">📷</span><img src="photo${i}.jpg" alt="photo ${i}" loading="lazy" onerror="this.style.display='none'">`;
+  d.onclick=()=>openLB(i-1); gal.appendChild(d);
+}
+function openLB(i){
+  cur=(i+PHOTOS)%PHOTOS; $('#lbImg').src=`photo${cur+1}.jpg`; $('#lb').classList.add('open');
+}
+$('#lbX').onclick=()=>$('#lb').classList.remove('open');
+$('#lbP').onclick=()=>openLB(cur-1);
+$('#lbN').onclick=()=>openLB(cur+1);
+$('#lb').onclick=e=>{ if(e.target.id==='lb') $('#lb').classList.remove('open') };
+document.addEventListener('keydown',e=>{
+  if(!$('#lb').classList.contains('open'))return;
+  if(e.key==='Escape')$('#lb').classList.remove('open');
+  if(e.key==='ArrowRight')openLB(cur+1);
+  if(e.key==='ArrowLeft')openLB(cur-1);
+});
+
+/* Music */
+const audio=$('#audio'), mbtn=$('#music');
+audio.volume=.5;
+function setPlaying(p){ mbtn.classList.toggle('playing',p); try{localStorage.setItem('music',p?'on':'off')}catch(e){} }
+mbtn.onclick=()=>{ if(audio.paused){audio.play().then(()=>setPlaying(true)).catch(()=>{})} else {audio.pause();setPlaying(false)} };
+
+/* Open gift */
+$('#openBtn').onclick=()=>{
+  $('#welcome').classList.add('hide');
+  document.body.classList.remove('locked');
+  $('#main').classList.add('show');
+  mbtn.classList.add('show');
+  let saved='on'; try{saved=localStorage.getItem('music')||'on'}catch(e){}
+  if(saved!=='off'){ audio.play().then(()=>setPlaying(true)).catch(()=>{}) }
+  burst(80);
+};
+
+/* Surprise */
+$('#surpriseBtn').onclick=()=>{ $('#secret').classList.add('open'); burst(220); };
+
+/* Confetti */
+const cv=$('#confetti'), cx=cv.getContext('2d'); let parts=[], running=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight} size(); addEventListener('resize',size);
+function burst(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const cols=['#e9c46a','#f6e3a1','#2f4fd8','#ffffff','#7b93ff'];
+  for(let i=0;i<n;i++) parts.push({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*16,vy:Math.random()*-15-3,
+    s:5+Math.random()*7,c:cols[i%cols.length],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:140+Math.random()*80});
+  if(!running){running=true;tick()}
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=p.vr;p.l--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  if(parts.length) requestAnimationFrame(tick); else {running=false;cx.clearRect(0,0,cv.width,cv.height)}
+}
+
+setLang(lang);
+</script>
+</body>
+</html>
